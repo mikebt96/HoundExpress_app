@@ -26,4 +26,4 @@ La interfaz cuenta con las siguientes secciones:
 ├── .gitignore      # Archivos ignorados por Git
 ├── about.html      # Página de información (opcional)
 ├── index.html      # Página principal de la aplicación
-└── README.md       # Documentación del proyecto
+└── README.md       # Documentación del proyecto.

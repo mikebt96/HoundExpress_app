@@ -1,0 +1,434 @@
+:root {
+    /* Paleta de Marca */
+    --azul-noche: #091E3F;
+    --azul-claro: #6AC6DE;
+    
+    /* Mapeo a Variables de Sistema */
+    --bg-color: #f0f4f8;           /* Fondo base claro neutro */
+    --text-main: var(--azul-noche); /* Texto principal = Azul Noche */
+    --text-muted: #64748b;         /* Gris para textos secundarios */
+    
+    /* Acentos usando la marca */
+    --accent-cyan: var(--azul-claro);
+    --accent-dark: var(--azul-noche);
+    
+    /* Gradiente de Marca */
+    --accent-gradient: linear-gradient(135deg, var(--azul-noche) 0%, var(--azul-claro) 100%);
+    
+    /* Glassmorphism Refinado */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-shadow: 0 8px 32px 0 rgba(9, 30, 63, 0.1); 
+    --radius-std: 30px; /* Softer, friendlier radius */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- 2. FONDO MESH GRADIENT (Light & Tech) --- */
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-color);
+    /* Mesh Gradient Complex */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(106, 198, 222, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(9, 30, 63, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(9, 30, 63, 0.05) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(106, 198, 222, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* --- 3. HEADER GLASS --- */
+header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 0 5%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    height: 40px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+nav a:hover {
+    color: var(--accent-cyan);
+    transform: translateY(-2px);
+    /* Glow subtle brand match */
+    text-shadow: 0 0 10px rgba(106, 198, 222, 0.4);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: var(--accent-gradient);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* --- 4. BANNER HERO (Minimal Tech) --- */
+.banner {
+    background: transparent; /* Seamless with body mesh */
+    color: var(--text-main);
+    padding: 4rem 1rem;
+    text-align: center;
+    position: relative;
+    margin-bottom: 0px;
+    padding-bottom: 60px;
+}
+
+.banner h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(9, 30, 63, 0.15));
+}
+
+.banner p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+/* --- 5. CONTENEDORES (Glass Cards Profesionales) --- */
+/* --- 5. CONTENEDORES (Glass Cards) --- */
+.section-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 40px 45px; /* More breathing room */
+    
+    /* Glassmorphism Premium */
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-std);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(20px);
+    transition: var(--transition-smooth);
+}
+
+.section-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); /* Float effect */
+}
+
+h2 {
+    color: var(--text-main);
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 700;
+}
+
+/* Tech accent for titles */
+h2::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 30px;
+    background: var(--accent-gradient);
+    border-radius: 3px;
+    box-shadow: 0 0 10px rgba(106, 198, 222, 0.4);
+}
+
+/* --- 6. FORMULARIOS (Modern Input) --- */
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid transparent;
+    border-radius: 16px; /* Friendlier input */
+    font-size: 1rem;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+input:hover, select:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+input:focus, select:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 4px rgba(106, 198, 222, 0.15);
+    transform: scale(1.01);
+}
+
+.btn-primary {
+    grid-column: 1 / -1;
+    margin-top: 15px;
+    padding: 16px;
+    background: var(--accent-gradient);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px rgba(9, 30, 63, 0.25);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(9, 30, 63, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 4px 10px rgba(9, 30, 63, 0.3);
+}
+
+/* --- 7. PANEL DE ESTADO (KPIs) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--glass-border);
+    padding: 30px 25px; /* More vertical padding */
+    border-radius: var(--radius-std);
+    text-align: center;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateY(-5px);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 10px 30px rgba(106, 198, 222, 0.15);
+}
+
+.stat-card h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.stat-card .stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- 8. TABLA MODERNA --- */
+/* --- 8. TABLA TECH --- */
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-std);
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.02);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.95rem;
+}
+
+th {
+    background: rgba(15, 23, 42, 0.03);
+    color: var(--text-main);
+    padding: 18px 20px;
+    text-align: left;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--glass-border);
+}
+
+td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text-main);
+}
+
+/* Status Tags */
+.status-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-tag.transit {
+    background: rgba(106, 198, 222, 0.15);
+    color: #0d4f61;
+    box-shadow: 0 0 10px rgba(106, 198, 222, 0.2);
+    border: 1px solid rgba(106, 198, 222, 0.3);
+}
+
+.status-tag.delivered {
+    background: rgba(9, 30, 63, 0.1);
+    color: #091E3F;
+    box-shadow: 0 0 10px rgba(9, 30, 63, 0.15);
+    border: 1px solid rgba(9, 30, 63, 0.2);
+}
+
+.btn-action {
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.btn-action:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(106, 198, 222, 0.25);
+}
+
+/* --- 9. FOOTER --- */
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 60px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    background: linear-gradient(to top, rgba(255,255,255,0.8), transparent);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-section h4 {
+    color: var(--text-main);
+    margin-bottom: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section li {
+    margin-bottom: 8px;
+}
+
+.footer-section a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-section a:hover {
+    color: var(--accent-cyan);
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 768px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .banner h2 { font-size: 2rem; }
+    .section-container { padding: 25px 20px; margin: 15px; }
+    header { padding: 0 20px; }
+    nav { display: none; } 
+    .footer-content { flex-direction: column; gap: 30px; }
+    .grid-form { grid-template-columns: 1fr; }
+}

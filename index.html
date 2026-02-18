@@ -4,37 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hound Express | Sistema de Seguimiento</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
 </head>
 <body>
 
-    <header id="inicio">
+    <header>
         <div class="logo-container">
-            <img src="https://via.placeholder.com/50" alt="Logo Hound Express" class="logo">
-            <h1>Hound Express</h1>
+            <img src="assets/logo-Hound_Express-bg-white.png" alt="Logo Hound Express" class="logo">
         </div>
         
         <nav>
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#registro">Registro de Guías</a></li>
-                <li><a href="#estado-general">Estado General</a></li>
-                <li><a href="#lista-guias">Lista de Guías</a></li>
-                <li><a href="#buscar">Buscar Guías</a></li>
+                <li><a href="#registro">Registro</a></li>
+                <li><a href="#estado-general">Estado</a></li>
+                <li><a href="#lista-guias">Lista</a></li>
+                <li><a href="#buscar">Buscar</a></li>
                 <li><a href="#historial">Historial</a></li>
             </ul>
         </nav>
+    </header>
 
-        <section class="banner">
+    <main>
+        <section id="inicio" class="banner">
             <div class="banner-content">
                 <h2>Rastreo Inteligente en Tiempo Real</h2>
                 <p>Tu paquete, nuestra prioridad. Seguridad y velocidad en cada entrega.</p>
             </div>
-            <img src="https://via.placeholder.com/1200x400" alt="Logística y transporte" class="banner-img">
+            <div class="banner-overlay"></div>
         </section>
-    </header>
 
-    <main>
         <section id="registro" class="section-container">
             <h2>Registro de Nueva Guía</h2>
             <form id="form-registro" class="grid-form">
@@ -44,13 +47,44 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="pais">País:</label>
+                    <select id="pais" name="pais" required>
+                        <option value="" disabled selected>Seleccione un país</option>
+                        <option value="mx">México</option>
+                        <option value="us">Estados Unidos</option>
+                        <option value="ca">Canadá</option>
+                        <option value="co">Colombia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
                     <label for="origen">Origen:</label>
-                    <input type="text" id="origen" name="origen" placeholder="Ciudad de origen" required>
+                    <select id="origen" name="origen" required>
+                        <option value="" disabled selected>Ciudad de origen</option>
+                        <option value="cdmx">Ciudad de México</option>
+                        <option value="mty">Monterrey</option>
+                        <option value="gdl">Guadalajara</option>
+                        <option value="pue">Puebla</option>
+                        <option value="qro">Querétaro</option>
+                        <option value="cun">Cancún</option>
+                        <option value="tij">Tijuana</option>
+                        <option value="mid">Mérida</option>
+                    </select>
                 </div>
 
                 <div class="form-group">
                     <label for="destino">Destino:</label>
-                    <input type="text" id="destino" name="destino" placeholder="Ciudad de destino" required>
+                    <select id="destino" name="destino" required>
+                        <option value="" disabled selected>Ciudad de destino</option>
+                        <option value="cdmx">Ciudad de México</option>
+                        <option value="mty">Monterrey</option>
+                        <option value="gdl">Guadalajara</option>
+                        <option value="pue">Puebla</option>
+                        <option value="qro">Querétaro</option>
+                        <option value="cun">Cancún</option>
+                        <option value="tij">Tijuana</option>
+                        <option value="mid">Mérida</option>
+                    </select>
                 </div>
 
                 <div class="form-group">
@@ -77,7 +111,7 @@
         </section>
 
         <section id="estado-general" class="section-container">
-            <h2>Panel de Estado General</h2>
+            <h2>Estado General del Sistema</h2>
             <div class="stats-grid">
                 <article class="stat-card">
                     <h3>Guías Activas</h3>
@@ -100,11 +134,11 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Número de Guía</th>
-                            <th>Estado Actual</th>
+                            <th>Guía</th>
+                            <th>Estado</th>
                             <th>Origen</th>
                             <th>Destino</th>
-                            <th>Última Actualización</th>
+                            <th>Actualización</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -112,12 +146,21 @@
                         <tr>
                             <td>HEX-98765</td>
                             <td><span class="status-tag transit">En tránsito</span></td>
-                            <td>Ciudad de México</td>
+                            <td>CDMX</td>
                             <td>Monterrey</td>
-                            <td>2024-05-20</td>
+                            <td>2024-02-17</td>
                             <td>
                                 <button class="btn-action">Actualizar</button>
-                                <button class="btn-action secondary">Historial</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>HEX-12345</td>
+                            <td><span class="status-tag delivered">Entregado</span></td>
+                            <td>Guadalajara</td>
+                            <td>Puebla</td>
+                            <td>2024-02-15</td>
+                            <td>
+                                <button class="btn-action">Actualizar</button>
                             </td>
                         </tr>
                     </tbody>
@@ -126,45 +169,38 @@
         </section>
 
         <section id="buscar" class="section-container">
-            <h2>Buscar Guías</h2>
+            <h2>Buscar Guía</h2>
             <div class="search-bar">
-                <input type="text" placeholder="Ingrese el número de guía...">
+                <input type="text" placeholder="Ingrese el número de guía (Ej: HEX-0000)">
                 <button class="btn-primary">Buscar</button>
             </div>
         </section>
 
         <section id="historial" class="section-container">
-            <h2>Historial de Guías</h2>
-            <p>Seleccione una guía de la lista para ver su historial detallado de cambios.</p>
+            <h2>Historial de Cambios</h2>
+            <p class="placeholder-text">Seleccione una guía de la lista anterior para visualizar su historial completo de movimientos.</p>
         </section>
     </main>
 
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <p>&copy; 2024 Hound Express. Todos los derechos reservados.</p>
+                <p>&copy; 2024 Hound Express.</p>
+                <p>Logística inteligente para el mundo moderno.</p>
             </div>
             <div class="footer-section">
                 <h4>Contacto</h4>
                 <ul>
-                    <li>Email: soporte@houndexpress.com</li>
-                    <li>Tel: +52 (55) 1234-5678</li>
+                    <li>soporte@houndexpress.com</li>
+                    <li>+52 (55) 1234-5678</li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h4>Legales</h4>
+                <h4>Enlaces</h4>
                 <ul>
-                    <li><a href="#">Política de Privacidad</a></li>
-                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Términos</a></li>
                 </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Síguenos</h4>
-                <div class="social-links">
-                    <a href="#">Facebook</a>
-                    <a href="#">Twitter</a>
-                    <a href="#">LinkedIn</a>
-                </div>
             </div>
         </div>
     </footer>
