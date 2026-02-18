@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hound Express | Sistema de Seguimiento</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header id="inicio">
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/50" alt="Logo Hound Express" class="logo">
+            <h1>Hound Express</h1>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#registro">Registro de Guías</a></li>
+                <li><a href="#estado-general">Estado General</a></li>
+                <li><a href="#lista-guias">Lista de Guías</a></li>
+                <li><a href="#buscar">Buscar Guías</a></li>
+                <li><a href="#historial">Historial</a></li>
+            </ul>
+        </nav>
+
+        <section class="banner">
+            <div class="banner-content">
+                <h2>Rastreo Inteligente en Tiempo Real</h2>
+                <p>Tu paquete, nuestra prioridad. Seguridad y velocidad en cada entrega.</p>
+            </div>
+            <img src="https://via.placeholder.com/1200x400" alt="Logística y transporte" class="banner-img">
+        </section>
+    </header>
+
+    <main>
+        <section id="registro" class="section-container">
+            <h2>Registro de Nueva Guía</h2>
+            <form id="form-registro" class="grid-form">
+                <div class="form-group">
+                    <label for="numero-guia">Número de Guía:</label>
+                    <input type="text" id="numero-guia" name="numero-guia" placeholder="Ej: HEX-12345" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="origen">Origen:</label>
+                    <input type="text" id="origen" name="origen" placeholder="Ciudad de origen" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destino">Destino:</label>
+                    <input type="text" id="destino" name="destino" placeholder="Ciudad de destino" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destinatario">Destinatario:</label>
+                    <input type="text" id="destinatario" name="destinatario" placeholder="Nombre completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha-creacion">Fecha de Creación:</label>
+                    <input type="date" id="fecha-creacion" name="fecha-creacion" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="estado-inicial">Estado Inicial:</label>
+                    <select id="estado-inicial" name="estado-inicial">
+                        <option value="pendiente">Pendiente</option>
+                        <option value="transito">En tránsito</option>
+                        <option value="entregado">Entregado</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Registrar Guía</button>
+            </form>
+        </section>
+
+        <section id="estado-general" class="section-container">
+            <h2>Panel de Estado General</h2>
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <h3>Guías Activas</h3>
+                    <p class="stat-number">24</p>
+                </article>
+                <article class="stat-card">
+                    <h3>En Tránsito</h3>
+                    <p class="stat-number">15</p>
+                </article>
+                <article class="stat-card">
+                    <h3>Entregadas</h3>
+                    <p class="stat-number">9</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="lista-guias" class="section-container">
+            <h2>Listado de Guías</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Número de Guía</th>
+                            <th>Estado Actual</th>
+                            <th>Origen</th>
+                            <th>Destino</th>
+                            <th>Última Actualización</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HEX-98765</td>
+                            <td><span class="status-tag transit">En tránsito</span></td>
+                            <td>Ciudad de México</td>
+                            <td>Monterrey</td>
+                            <td>2024-05-20</td>
+                            <td>
+                                <button class="btn-action">Actualizar</button>
+                                <button class="btn-action secondary">Historial</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="buscar" class="section-container">
+            <h2>Buscar Guías</h2>
+            <div class="search-bar">
+                <input type="text" placeholder="Ingrese el número de guía...">
+                <button class="btn-primary">Buscar</button>
+            </div>
+        </section>
+
+        <section id="historial" class="section-container">
+            <h2>Historial de Guías</h2>
+            <p>Seleccione una guía de la lista para ver su historial detallado de cambios.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <p>&copy; 2024 Hound Express. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Email: soporte@houndexpress.com</li>
+                    <li>Tel: +52 (55) 1234-5678</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legales</h4>
+                <ul>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Términos de Servicio</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

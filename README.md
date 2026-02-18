@@ -5,6 +5,7 @@ Aplicación web para el rastreo y gestión de envíos. Este proyecto se enfoca e
 ## 🚀 Características Principales
 
 La interfaz cuenta con las siguientes secciones:
+
 - **Inicio:** Banner atractivo con el título de la app y un eslogan.
 - **Registro de Guías:** Formulario completo para ingresar nuevos paquetes (origen, destino, destinatario, estado inicial).
 - **Estado General:** Panel resumen con el conteo de guías activas, en tránsito y entregadas.
